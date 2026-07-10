@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dú Bem Sustentável | Preservação e Coleta</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Space+Mono&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#F7F4ED',
+                        primary: '#1B4965',
+                        secondary: '#5B89A6',
+                        accent: '#6B8F5C',
+                        dark: '#9C6B45',
+                        highlight: '#E5A93A'
+                    },
+                    fontFamily: {
+                        heading: ['Merriweather', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2.5L22.5 16 25 13.5V0h2v13.5L29.5 16l2.5-2.5V20h8v2h-8v6.5L29.5 31 27 28.5V40h-2V28.5L22.5 31 20 28.5V22H0v-2h20z' fill='%235B89A6' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        #carousel-text {
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #5B89A6;
+            border-radius: 4px;
+        }
+
+        @keyframes wave-move {
+            0%   { transform: translateX(0); }
+            50%  { transform: translateX(-30px); }
+            100% { transform: translateX(0); }
+        }
+        .wave-anim {
+            animation: wave-move 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-base text-primary font-body antialiased relative overflow-x-hidden">
+
+    <div class="fixed inset-0 bg-pattern pointer-events-none z-[-1]"></div>
+
+    <!-- Cabeçalho (Horizontal) -->
+    <header class="p-6 flex justify-between items-center bg-primary shadow-md fixed w-full z-40 top-0 transition-all duration-300">
+        <div class="font-heading font-bold text-2xl text-base">Dú Bem</div>
+        
+        <nav class="hidden md:flex gap-8 font-medium text-sm text-base/90">
+            <a href="#hero" class="hover:text-highlight transition-colors">Início</a>
+            <a href="#como-funciona" class="hover:text-highlight transition-colors">Serviços</a>
+            <a href="#galeria" class="hover:text-highlight transition-colors">Projetos</a>
+            <a href="#biografia" class="hover:text-highlight transition-colors">Sobre</a>
+            <a href="#contato" class="hover:text-highlight transition-colors">Contato</a>
+        </nav>
+
+        <button type="button" id="menu-btn" class="md:hidden text-base focus:outline-none flex items-center gap-2">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Menu Lateral (Mobile Drawer) -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    <aside id="side-drawer" class="fixed top-0 left-0 h-full w-80 max-w-full bg-primary shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-r border-secondary/20">
+        <div class="p-6 flex justify-between items-center border-b border-secondary/20">
+            <span class="font-heading font-bold text-xl text-base tracking-widest uppercase">Acesso Rápido</span>
+            <button type="button" id="close-menu-btn" class="text-base hover:text-highlight focus:outline-none transition-colors">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-4 p-8 font-bold text-lg text-base flex-grow">
+            <a href="#hero" class="drawer-link flex items-center gap-4 hover:text-highlight transition-colors">Início</a>
+            <a href="#como-funciona" class="drawer-link flex items-center gap-4 hover:text-highlight transition-colors">Serviços</a>
+            <a href="#galeria" class="drawer-link flex items-center gap-4 hover:text-highlight transition-colors">Projetos</a>
+            <a href="#biografia" class="drawer-link flex items-center gap-4 hover:text-highlight transition-colors">Ana Franzoloso</a>
+            <a href="#contato" class="drawer-link flex items-center gap-4 hover:text-highlight transition-colors">Contato</a>
+        </nav>
+    </aside>
+
+    <main class="pt-20">
+        
+      <section id="hero" class="relative min-h-[70vh] md:min-h-[80vh] flex flex-col items-center justify-center text-center px-4 pt-24 bg-primary text-base">
+        <div class="absolute inset-0 z-0 bg-[url('./image_863622.jpg')] bg-cover bg-left md:bg-right opacity-50"></div>
+        <div class="absolute inset-0 z-[1] bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+
+        <div class="relative z-10 max-w-4xl px-4">
+            <span class="font-mono text-xs uppercase tracking-widest opacity-90 border-b border-base/30 pb-2">Consultoria e Educação Ambiental</span>
+            <h1 class="font-heading text-4xl md:text-7xl font-bold my-6 leading-tight drop-shadow-md">Transformando conhecimento em ações.</h1>
+            <p class="text-base md:text-xl text-base mb-10 leading-relaxed max-w-2xl mx-auto drop-shadow-sm">Preservação dos recursos hídricos através de soluções sustentáveis e educação ambiental prática.</p>
+
+           <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#como-funciona" class="bg-accent text-white px-8 py-4 rounded-full font-bold shadow-lg hover:scale-105 transition-transform">Conheça o trabalho</a>
+                <a href="#galeria" class="bg-base text-primary px-8 py-4 rounded-full font-bold shadow-md hover:bg-secondary hover:text-white transition-all hover:scale-105">Ver projetos</a>
+            </div>
+        </div>
+      </section>
+
+      <!-- Divisória Ondulada -->
+        <div class="relative w-full overflow-hidden leading-none -mt-1 bg-primary">
+            <svg class="w-full h-40 md:h-56" viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,60 C300,110 900,20 1200,70 L1200,120 L0,120 Z" class="fill-secondary opacity-60 wave-anim"></path>
+                <path d="M0,90 C300,40 900,110 1200,80 L1200,120 L0,120 Z" class="fill-base"></path>
+            </svg>
+        </div>
+        <!-- Seção: Selos e Parceiros -->
+        <section id="selos" class="py-8 bg-base border-b border-primary/10">
+            <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+                <img src="./logo_ods.png" alt="Objetivos de Desenvolvimento Sustentável" class="h-14 object-contain">
+                <img src="./logo_agua.png" alt="Programa Água para Vida" class="h-14 object-contain">
+                <img src="./logo_ods_ms.png" alt="Movimento Nacional ODS MS" class="h-14 object-contain">
+                <img src="./logo_lixo_zero.png" alt="Compromisso com Lixo Zero" class="h-14 object-contain">
+            </div>
+        </section>
+
+        <!-- Seção: Nossas Frentes de Atuação (Serviços) -->
+        <!-- Seção: Nossas Frentes de Atuação (Serviços) -->
+        <section id="como-funciona" class="relative px-6 py-20 bg-base border-b border-primary/10 overflow-hidden">
+            <img src="./textura-servicos.jpg" class="absolute inset-0 w-full h-full object-cover z-0 opacity-40 mix-blend-multiply" alt="Textura de fundo">
+            <div class="relative z-10 max-w-6xl mx-auto">
+
+            <div class="relative z-10 max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="font-mono text-sm text-secondary font-bold uppercase tracking-widest mb-2 block">Serviços</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-primary mb-4">Nossas Frentes de Atuação</h2>
+                    <p class="font-body text-primary/80 font-medium max-w-2xl mx-auto text-lg">Soluções estratégicas que unem impacto ambiental, social e econômico.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Correção 3: Fundo branco fosco (bg-white/90 backdrop-blur-sm) nos cards para leitura perfeita -->
+                    <div class="bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-sm border-t-4 border-secondary group hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="font-heading font-bold text-2xl mb-3 text-primary flex items-center gap-3"><span class="text-2xl">📚</span> Consultoria em ESG</h3>
+                        <p class="text-primary/70 text-sm leading-relaxed font-medium">Soluções estratégicas em sustentabilidade, com foco em educação ambiental e práticas de economia circular.</p>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-sm border-t-4 border-primary group hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="font-heading font-bold text-2xl mb-3 text-primary flex items-center gap-3"><span class="text-2xl">📈</span> Mentorias para Empresas</h3>
+                        <p class="text-primary/70 text-sm leading-relaxed font-medium">Acompanhamento especializado em gestão administrativa e ambiental para negócios comprometidos com o futuro.</p>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-sm border-t-4 border-accent group hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="font-heading font-bold text-2xl mb-3 text-primary flex items-center gap-3"><span class="text-2xl">📦</span> Educação em Eventos</h3>
+                        <p class="text-primary/70 text-sm leading-relaxed font-medium">Ativação de experiências educativas com foco na economia circular, engajando públicos de forma prática e consciente.</p>
+                    </div>
+                    <div class="bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-sm border-t-4 border-highlight group hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="font-heading font-bold text-2xl mb-3 text-primary flex items-center gap-3"><span class="text-2xl">♻️</span> Drive Thru da Sustentabilidade</h3>
+                        <p class="text-primary/70 text-sm leading-relaxed font-medium">Programa premiado de descarte consciente, que conecta pessoas, resíduos e responsabilidade socioambiental.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção: Galeria e Números de Impacto -->
+        <section id="galeria" class="py-24 px-6 bg-white border-b border-primary/10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="font-mono text-sm text-secondary font-bold uppercase tracking-widest mb-2 block">Nosso Impacto</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-primary mb-4">Já são 6 anos de impacto!</h2>
+                    <p class="text-primary/80 leading-relaxed mb-6 max-w-2xl mx-auto font-medium">Números que comprovam a transformação da nossa consciência em ação no Drive Thru da Sustentabilidade e demais projetos.</p>
+                </div>
+                
+                <!-- Estatísticas -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+                    <div class="bg-base p-6 rounded-2xl text-center border border-primary/5">
+                        <span class="block font-heading text-3xl font-bold text-secondary mb-1">+1.7 Bi</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary/60">Litros de Água<br>Preservados</span>
+                    </div>
+                    <div class="bg-base p-6 rounded-2xl text-center border border-primary/5">
+                        <span class="block font-heading text-3xl font-bold text-accent mb-1">+135 Ton</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary/60">Resíduos<br>Coletados</span>
+                    </div>
+                    <div class="bg-base p-6 rounded-2xl text-center border border-primary/5">
+                        <span class="block font-heading text-3xl font-bold text-highlight mb-1">49.000</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary/60">Pessoas<br>Envolvidas</span>
+                    </div>
+                    <div class="bg-base p-6 rounded-2xl text-center border border-primary/5">
+                        <span class="block font-heading text-3xl font-bold text-dark mb-1">35 Mil</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary/60">Mudas<br>Doadas</span>
+                    </div>
+                </div>
+
+                <!-- Galeria de Imagens Transformada em Botões -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Foto Drive Thru: Entrevista SBT -->
+                    <button type="button" onclick="openGallery('drivethru')" class="w-full aspect-square bg-base rounded-2xl flex items-end p-6 text-white border border-primary/10 bg-cover bg-center shadow-inner relative overflow-hidden group focus:outline-none text-left hover:border-highlight transition-colors">
+                        <div class="absolute inset-0 bg-[url('./214542.jpg')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="block font-bold text-2xl drop-shadow-md mb-1">Drive Thru</span>
+                            <span class="text-sm text-base/90 font-medium flex items-center gap-1 group-hover:text-highlight transition-colors">Ver álbum <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                        </div>
+                    </button>
+
+                    <!-- Foto Sabão: Ana Sorrindo Amarelo -->
+                    <button type="button" onclick="openGallery('sabao')" class="w-full aspect-square bg-base rounded-2xl flex items-end p-6 text-white border border-primary/10 bg-cover bg-center shadow-inner relative overflow-hidden group focus:outline-none text-left hover:border-highlight transition-colors">
+                        <div class="absolute inset-0 bg-[url('./214541.jpg')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="block font-bold text-2xl drop-shadow-md mb-1">Sabão Dú Bem</span>
+                            <span class="text-sm text-base/90 font-medium flex items-center gap-1 group-hover:text-highlight transition-colors">Ver álbum <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openGallery('tika')" class="w-full aspect-square bg-base rounded-2xl flex items-end p-6 text-white border border-primary/10 bg-cover bg-center shadow-inner relative overflow-hidden group focus:outline-none text-left hover:border-highlight transition-colors">
+                        <div class="absolute inset-0 bg-[url('./foto_tika.jpg')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="block font-bold text-2xl drop-shadow-md mb-1">Projeto Tika</span>
+                            <span class="text-sm text-base/90 font-medium flex items-center gap-1 group-hover:text-highlight transition-colors">Ver álbum <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Resultados 17ª Edição -->
+        <section id="impacto-detalhado" class="relative py-20 overflow-hidden">
+            <div class="absolute inset-0 z-0 bg-[url('./image_45bf01.jpg')] bg-cover bg-center"></div>
+            <div class="absolute inset-0 z-[1] bg-primary/60"></div>
+<div class="relative z-10 max-w-4xl mx-auto px-6 text-white">
+                <p class="text-center text-white/80 font-medium text-lg mb-4 max-w-2xl mx-auto">
+                    Além do impacto acumulado ao longo de 6 anos, veja também os resultados da nossa edição mais recente:
+                </p>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold text-center mb-12 drop-shadow-md">
+                    Resultados 17ª Edição: Números que Transformam
+                </h3>
+                
+               <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="bg-primary/40 p-6 rounded-xl border border-white/10 backdrop-blur-sm text-center">
+                        <span class="block text-3xl font-bold text-secondary mb-2 drop-shadow-md">4,8t</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-white/90">Recicláveis</span>
+                    </div>
+                    <div class="bg-primary/40 p-6 rounded-xl border border-white/10 backdrop-blur-sm text-center">
+                        <span class="block text-3xl font-bold text-accent mb-2 drop-shadow-md">72L</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-white/90">Óleo Usado</span>
+                    </div>
+                    <div class="bg-primary/40 p-6 rounded-xl border border-white/10 backdrop-blur-sm text-center">
+                        <span class="block text-3xl font-bold text-highlight mb-2 drop-shadow-md">850</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-white/90">Mudas</span>
+                    </div>
+                    <div class="bg-primary/40 p-6 rounded-xl border border-white/10 backdrop-blur-sm text-center">
+                        <span class="block text-3xl font-bold text-dark mb-2 drop-shadow-md">50kg</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-white/90">Medicamentos</span>
+                    </div>
+                    <div class="bg-primary/40 p-6 rounded-xl border border-white/10 backdrop-blur-sm text-center">
+                        <span class="block text-3xl font-bold text-secondary mb-2 drop-shadow-md">+2.200</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-white/90">Pessoas</span>
+                    </div>
+                    <div class="bg-primary/40 p-6 rounded-xl border border-white/10 backdrop-blur-sm text-center">
+                        <span class="block text-3xl font-bold text-accent mb-2 drop-shadow-md">26,5M L</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-white/90">Água Preservada</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Biografia -->
+        <section id="biografia" class="py-24 px-6 bg-base">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                <!-- Foto Biografia: Duas caixas na frente -->
+                <div class="w-full md:w-1/3 aspect-[3/4] bg-white rounded-2xl shadow-sm flex items-center justify-center border-2 border-dashed border-primary/20 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-[url('./214540.jpg')] bg-cover bg-center opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <span class="font-mono text-sm text-secondary font-bold uppercase tracking-widest mb-2 block">A mente e o coração por trás</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-primary mb-4">Ana Cristina Franzoloso</h2>
+                    <p class="text-primary/80 font-bold text-lg mb-6">Gestora Ambiental, Administrativa e ativista da economia circular.</p>
+                    
+                    <blockquote class="border-l-4 border-highlight pl-4 py-2 mb-8 bg-highlight/5 rounded-r-lg">
+                        <p class="text-primary/90 italic font-medium leading-relaxed">
+                            "Acredito que sustentabilidade vai além da reciclagem: é uma escolha de vida e de propósito."
+                        </p>
+                    </blockquote>
+                    
+                    <!-- Botão corrigido -->
+                    <button type="button" onclick="openBio()" class="inline-flex items-center gap-2 border-2 border-primary text-primary font-bold px-6 py-3 rounded-full hover:bg-primary hover:text-base transition-all duration-300 cursor-pointer">
+                        Ver Currículo Completo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Contato -->
+        <!-- Seção: Contato -->
+        <section id="contato" class="relative py-24 px-6 overflow-hidden">
+            <!-- Aquarela de volta e bem aparente -->
+            <div class="absolute inset-0 z-0 bg-[url('./image.jpg')] bg-cover bg-center opacity-80"></div>
+            <div class="absolute inset-0 z-0 bg-base/30"></div>
+
+            <div class="relative z-10 max-w-4xl mx-auto text-center text-primary">
+                <span class="font-mono text-sm text-primary font-bold uppercase tracking-widest mb-2 block drop-shadow-md">Contato</span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mb-6 drop-shadow-md">Vamos conversar?</h2>
+                <p class="mb-12 font-medium text-lg text-primary max-w-2xl mx-auto drop-shadow-md">
+                    Tem dúvidas sobre nossos processos ou quer levar a educação ambiental para sua comunidade? Entre em contato.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Cards com fundo de vidro fosco (glassmorphism) para destacar sobre a aquarela -->
+                    <a href="mailto:contato@dubemsustentavel.com.br" class="p-8 bg-white/80 backdrop-blur-md border border-primary/20 rounded-2xl shadow-xl hover:-translate-y-1 transition-all">
+                        <span class="block font-bold text-accent mb-2">E-mail</span>
+                        <span class="text-primary font-medium">contato@dubemsustentavel.com.br</span>
+                    </a>
+                    <a href="https://instagram.com/dubem_sustentavel" class="p-8 bg-white/80 backdrop-blur-md border border-primary/20 rounded-2xl shadow-xl hover:-translate-y-1 transition-all">
+                        <span class="block font-bold text-accent mb-2">Instagram</span>
+                        <span class="text-primary font-medium">@dubem_sustentavel</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Institucional -->
+    <footer class="bg-primary pt-16 pb-8 px-6 text-base">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="font-heading font-bold text-3xl mb-4 text-base">Dú Bem Sustentável</div>
+                <p class="text-base/70 text-sm leading-relaxed max-w-sm mb-6">
+                 Une impacto ambiental, social e econômico em tudo o que faz.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest text-sm text-secondary">Acesso Rápido</h4>
+                <nav class="flex flex-col gap-3 text-base/80 text-sm font-medium">
+                    <a href="#hero" class="hover:text-highlight transition-colors">Início</a>
+                    <a href="#como-funciona" class="hover:text-highlight transition-colors">Serviços</a>
+                    <a href="#galeria" class="hover:text-highlight transition-colors">Projetos</a>
+                    <a href="#biografia" class="hover:text-highlight transition-colors">Ana Franzoloso</a>
+                </nav>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-widest text-sm text-secondary">Redes e Parcerias</h4>
+                <nav class="flex flex-col gap-3 text-base/80 text-sm font-medium">
+                    <a href="https://instagram.com/dubem_sustentavel" target="_blank" rel="noopener noreferrer" class="hover:text-highlight transition-colors">Instagram</a>
+                    <a href="https://www.facebook.com/dubemprodutoseco" target="_blank" rel="noopener noreferrer" class="hover:text-highlight transition-colors">Facebook</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="hover:text-highlight transition-colors">LinkedIn</a>
+                    <a href="https://www.youtube.com/channel/UCIkWhElct7W4JMlccjPgiww" target="_blank" rel="noopener noreferrer" class="hover:text-highlight transition-colors">YouTube</a>
+                    <span class="opacity-70 cursor-default mt-2">Parceria: Enactus AGEAD UFMS</span>
+                </nav>
+            </div>
+        </div>
+        
+       <div class="max-w-6xl mx-auto border-t border-base/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-base/50">
+            <p>&copy; 2026 Dú Bem Sustentável. Todos os direitos reservados.</p>
+            <p>Desenvolvido por 
+                <a href="https://instagram.com/geysa.log" target="_blank" rel="noopener noreferrer" class="text-base/80 font-medium hover:text-highlight transition-colors underline-offset-4 hover:underline">
+                    @Geysa.log
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODAL DA GALERIA -->
+<!-- Botão WhatsApp Flutuante -->
+<!-- Botão WhatsApp Flutuante -->
+    <a href="https://api.whatsapp.com/send?phone=5567999086937&text=Boa%20tarde!%20esse" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center">        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.552 4.148 1.597 5.955L.12 24l6.19-1.583c1.748.955 3.712 1.46 5.72 1.46 6.646 0 12.03-5.385 12.03-12.031C24.062 5.385 18.677 0 12.031 0zm4.015 17.15c-.179.502-.916.985-1.428 1.077-.428.077-1.026.162-3.323-.79-2.766-1.144-4.529-4.004-4.664-4.184-.135-.18-1.116-1.488-1.116-2.836 0-1.348.694-2.012.946-2.282.251-.27.545-.337.724-.337.18 0 .36 0 .518.007.165.008.384-.063.6.46.225.545.767 1.868.835 2.003.067.135.112.292.022.472-.09.18-.135.292-.27.427-.135.135-.285.315-.405.427-.135.112-.28.236-.123.506.157.27.7 1.155 1.496 1.87 1.028.922 1.905 1.215 2.175 1.35.27.135.428.112.586-.067.157-.18.676-.788.856-1.058.18-.27.36-.225.608-.135.248.09 1.564.743 1.834.878.27.135.45.202.518.315.068.112.068.653-.112 1.155z"/></svg>
+    </a>
+    <!-- MODAL DA GALERIA -->
+    <div id="gallery-modal" class="fixed inset-0 z-[60] hidden bg-primary/95 backdrop-blur-sm overflow-y-auto">
+        <div class="min-h-screen px-4 py-12 flex items-center justify-center relative">
+            
+            <div class="fixed inset-0 z-[65]" onclick="closeGallery()"></div>
+
+            <div class="w-full max-w-5xl bg-base rounded-2xl shadow-2xl relative z-[80] overflow-hidden border border-primary/20">
+                <div class="flex justify-between items-center p-6 bg-white border-b border-primary/10 relative z-[90]">
+                    <h3 id="gallery-title" class="font-heading text-2xl md:text-3xl font-bold text-primary">Galeria</h3>
+                    
+                    <!-- Botão Corrigido com z-index alto e type button -->
+                    <button type="button" onclick="closeGallery()" class="text-primary hover:text-highlight transition-colors focus:outline-none bg-base/50 p-2 rounded-full cursor-pointer relative z-[100]">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <p id="gallery-description" class="text-primary/80 font-medium text-lg mb-8 leading-relaxed border-l-4 border-secondary pl-4"></p>
+                    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const galleryData = {
+            drivethru: {
+                title: "Drive Thru da Sustentabilidade",
+                description: "Programa premiado de descarte consciente, que conecta pessoas, resíduos e responsabilidade socioambiental.",
+                images: ['./foto_dt_1.jpg', './foto_dt_2.jpg'] // Deixei como placeholder, pois você disse que não tem as do DT agora
+            },
+            sabao: {
+                title: "Sabão Dú Bem",
+                description: "Produzido a partir de óleo de cozinha usado. Evita a poluição da água, reduz resíduos urbanos e gera renda para mulheres.",
+                // Fotos reais do sabão mapeadas: 214538 (oficina), 214543 (mexendo), 214513 (produtos)
+                images: ['./214538.jpg', './214543.jpg', './214513.jpg']
+            },
+            tika: {
+                title: "Projeto Tika: Tingimento Natural",
+                description: "Um projeto que transforma sementes do Pantanal e cascas domésticas em corantes naturais.",
+                images: ['./foto_tika_1.jpg'] // Placeholder
+            }
+        };
+
+        const galleryModal = document.getElementById('gallery-modal');
+        const galleryTitle = document.getElementById('gallery-title');
+        const galleryDescription = document.getElementById('gallery-description');
+        const galleryGrid = document.getElementById('gallery-grid');
+
+        function openGallery(projectId) {
+            const data = galleryData[projectId];
+            if(!data) return;
+
+            galleryTitle.textContent = data.title;
+            galleryDescription.textContent = data.description;
+            galleryGrid.innerHTML = ''; 
+
+            data.images.forEach((src) => {
+                const imgDiv = document.createElement('div');
+                imgDiv.className = 'aspect-square bg-primary/5 rounded-xl overflow-hidden border border-primary/10 flex items-center justify-center relative group';
+                
+                // Ativei as fotos de verdade aqui!
+                imgDiv.innerHTML = `<img src="${src}" alt="Foto da Galeria" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">`;
+                galleryGrid.appendChild(imgDiv);
+            });
+
+            galleryModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function openBio() {
+            galleryTitle.textContent = "Trajetória e Reconhecimentos";
+            galleryDescription.textContent = "Confira o currículo profissional da Ana Cristina Franzoloso e o certificado de impacto da parceria FAMASUL/SENAR.";
+            
+            // Injeta o Currículo e o Certificado Famasul mapeados perfeitamente
+            galleryGrid.innerHTML = `
+                <div class="col-span-full grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
+                    <div class="flex flex-col gap-4">
+                        <img src="./214502.jpeg" alt="Currículo Ana" class="w-full rounded-xl shadow-lg border border-primary/10">
+                        <a href="./214502.jpeg" download class="bg-accent text-white py-3 rounded-full text-center font-bold hover:bg-primary transition-all">Baixar Currículo</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <img src="./214534.jpeg" alt="Certificado Famasul" class="w-full rounded-xl shadow-lg border border-primary/10">
+                        <a href="./214534.jpeg" download class="bg-accent text-white py-3 rounded-full text-center font-bold hover:bg-primary transition-all">Baixar Certificado</a>
+                    </div>
+                </div>
+            `;
+            
+            galleryModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ESSA É A FUNÇÃO QUE FALTAVA PARA O 'X' FUNCIONAR!
+        function closeGallery() {
+            galleryModal.classList.add('hidden');
+            document.body.style.overflow = ''; 
+        }
+
+        // Script do Menu Lateral
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const drawer = document.getElementById('side-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+
+        function toggleDrawer() {
+            if (!drawer || !overlay) return;
+            const isOpen = !drawer.classList.contains('-translate-x-full');
+            
+            if (isOpen) {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            } else {
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                }, 10);
+            }
+        }
+
+        if(menuBtn) menuBtn.addEventListener('click', toggleDrawer);
+        if(closeBtn) closeBtn.addEventListener('click', toggleDrawer);
+        if(overlay) overlay.addEventListener('click', toggleDrawer);
+        
+        drawerLinks.forEach(link => {
+            link.addEventListener('click', toggleDrawer);
+        });
+    </script>
+</body>
+</html>
